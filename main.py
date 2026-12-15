@@ -1,8 +1,9 @@
+
 import os
 import re
-name = os.listdir('/input')[0]
-rows = open('/output/'+name[:-2]+'out','w')
-for row in re.split('\d+', open('/input/'+name).read())[3::2]:
-  n,end,i,a,o=row.find('\n',1),1<<row.find('E'),1<<row.find('S'),0, sum((line>')')<<number for number, line in enumerate(row))
-  while i and not i&end:o-=i;i=(i<<n|i+i|i>>n|i>>1)&o;a+=1
-  print(i and a or -1, file=rows)
+T, = os.listdir('/input')
+rows = open('/output/'+T[:-2]+'out','w')
+for value in re.split('\d+', open('/input/'+T).read())[3::2]:
+  d, node, i = sum((count>',')<<value for value, count in enumerate(value)),1<<value.find('S'),0
+  while node and not node>>value.find('E')&1:d-= node; node= (node>>value.find('\n',1)|node<<value.find('\n',1)|node<<1|node>> 1)&d; i += 1
+  print(node and i or -1, file = rows)
